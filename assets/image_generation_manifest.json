@@ -1,0 +1,100 @@
+{
+  "generation_tool": "built-in image_gen",
+  "copied_from_generated_images": true,
+  "originals_preserved": true,
+  "verification": {
+    "six_files_exist": true,
+    "six_files_nonempty": true,
+    "png_decode": true,
+    "copies_match_source_sha256": true,
+    "sprite_alpha_zero_background": true,
+    "cgs_fully_opaque": true
+  },
+  "assets": [
+    {
+      "path": "characters/baoyicheng.png",
+      "prompt": "Use case: stylized-concept / photo-to-anime identity adaptation.\nAsset: ONE final Japanese 2D visual novel character sprite, Bao Yicheng, for characters/baoyicheng.png.\nReference image 1 is the real-person identity reference, not a backdrop. Adapt his identifiable choppy straight black fringe, dark bright perceptive eyes, friendly broad smile and gentle laugh lines into a handsome adult bishounen. Preserve his facial character and warm outgoing expression rather than making a generic model.\nA sunny 20-year-old male sophomore, academically excellent Chinese literature student. Black pullover hoodie with vivid orange drawstring eyelets and orange cord accents, a neat white shirt collar peeking out; plain clothing without logos. Hold one classic fountain pen naturally in one hand at waist level. Relaxed confident posture.\nUnified visual style for a six-asset set: polished Yuzusoft Senren*Banka (千恋＊万花) Japanese visual novel illustration, delicate crisp colored linework, high-appeal expressive anime face, refined multi-step cel shading with soft luminous gradients, carefully drawn hair highlights, elegant folds, beautiful restrained cool shadows and warm skin. This is 2D anime, not photorealism.\nComposition: exact 3:4 vertical portrait canvas, preferably 1152×1536. ONE character, front three-quarter view, fully visible from top of hair through the knees, crown and elbows have comfortable margins. Both hands anatomically correct, fountain pen clearly visible. No duplicated person or accessory.\nThe entire background must be genuinely transparent with alpha=0, including around hair and within gaps between arms and torso. No white/gray backdrop, no checkerboard painted into pixels, no scenery, no text, no border, no signature, no ground shadow. Strictly SFW, fully clothed adult.",
+      "references": [
+        "C:/Users/admin/.gemini/antigravity/brain/afe825d9-1462-4f21-82a5-a6684d92a8a2/ref_photos/ref_baoyicheng.jpg"
+      ],
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png",
+      "transparent_background": true,
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "path": "characters/xuyouchen.png",
+      "prompt": "Use case: stylized-concept / photo-to-anime identity adaptation.\nAsset: ONE final Japanese 2D visual novel character sprite, Xu Youchen, for characters/xuyouchen.png.\nReference photo is the real-person identity source. Match its short textured black crop haircut and subtly warm brown sunlit crown highlights, bright laughing eyes, broad joyful open grin, face shape and youthful athletic charm. Transform faithfully into a high-appeal adult anime male, retaining what makes this individual distinct.\nHe is a 20-year-old stylish athletic architecture sophomore. Sky-blue pullover hoodie, plain without logos. A vintage silver-and-black mechanical film camera hangs naturally at upper waist on a dark neck strap, both the strap and camera clearly drawn. Relaxed upright sporty stance, one hand lightly touching the camera, the other relaxed.\nUnified set style: polished Yuzusoft Senren*Banka (千恋＊万花) Japanese visual novel illustration, delicate crisp colored linework, appealing expressive anime face, refined multi-step cel shading and soft luminous gradients, fine hair highlights and elegant fabric folds, cool shadows and warm skin. Same rendering language as the Bao Yicheng sprite. 2D anime, not a photo.\nComposition: exact 3:4 vertical canvas, preferably 1152×1536, ONE character visible from crown through the knees, front three-quarter view, comfortable crown and elbow margins, both hands anatomically correct.\nGenuinely transparent background using real PNG alpha=0 everywhere outside the character and camera, including gaps between arms and torso. No painted checkerboard, no white/gray rectangle, no scenery, no ground shadow, no text, no frame or watermark. Strictly SFW, fully clothed adult.\nInput roles: first image = Xu Youchen's identity and expression reference; second image = already approved Bao sprite, use only its linework, shading and overall artistic finish, do not copy Bao's face or outfit.",
+      "references": [
+        "C:/Users/admin/.gemini/antigravity/brain/afe825d9-1462-4f21-82a5-a6684d92a8a2/ref_photos/ref_xuyouchen.png",
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png"
+      ],
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-2b4aa767-b76e-420f-a17c-a17eccb67dba.png",
+      "transparent_background": true,
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "path": "characters/panbocan.png",
+      "prompt": "Use case: stylized-concept / photo-to-anime identity adaptation.\nAsset: ONE final Japanese 2D visual novel character sprite, Pan Bocan, for characters/panbocan.png.\nReference photo is the real-person identity source. Faithfully adapt his neat straight dark bowl-fringe bangs, rectangular dark-frame glasses, long youthful face and calm deadpan serious expression. Keep his individual recognizable traits while interpreting him as a high-appeal adult anime male.\nA 20-year-old deadpan-funny university roommate. Navy-blue outdoor windbreaker with very distinct bright lime-green zipper trim and collar trim. Holding an antique blue thread-bound Republic-era ledger booklet naturally in one hand with the other hand supporting it, visible traditional thread binding. No modern graphic print or readable invented labels.\nUnified set style: polished Yuzusoft Senren*Banka (千恋＊万花) Japanese visual novel illustration, delicate crisp colored linework, beautiful restrained face rendering, refined multi-step cel shading and soft luminous gradients, fine dark hair highlights, elegant fabric folds, cool shadows with warm skin. Match the rendering language of Bao Yicheng and Xu Youchen. 2D anime, not photorealism.\nComposition: exact 3:4 vertical canvas, preferably 1152×1536, ONE character, front three-quarter view visible from crown through knees, comfortable margins at crown and elbows. Anatomically correct hands, straight correctly aligned glasses.\nGenuinely transparent PNG background with actual alpha=0 outside the entire character/book silhouette and inside arm gaps. No white/gray rectangle, no baked-in checkerboard, no scenery, no ground shadow, no text or frame or watermark. Strictly SFW, fully clothed adult.\nInput roles: first image = Pan Bocan identity, glasses and clothing reference; second image = Bao sprite used solely for matching linework, shading and artistic finish, do not copy his smiling expression or outfit.",
+      "references": [
+        "C:/Users/admin/.gemini/antigravity/brain/afe825d9-1462-4f21-82a5-a6684d92a8a2/ref_photos/ref_panbocan.jpg",
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png"
+      ],
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-d34fcc63-4694-4c78-8979-18b4beca2b79.png",
+      "transparent_background": true,
+      "dimensions": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "path": "cgs/cg_lamp_note.png",
+      "prompt": "Use case: illustration-story.\nAsset: ONE full-bleed exact 16:9 widescreen romantic Japanese visual novel Event CG for cgs/cg_lamp_note.png, preferably 2048×1152, opaque fully painted background.\nUse the Bao Yicheng sprite as the exact male anime character model: same identifiable choppy straight black bangs, bright dark eyes, warm handsome face, black hoodie with orange drawstring accents and white shirt collar. Bao is a 20-year-old university student.\nEstablish the consistent heroine for all three CGs: Xu Mingchi, a 22-year-old adult senior university student, cool intellectual beauty with slender flat-chested adult build, long straight black hair held with a refined sandalwood hairpin, thin polygonal silver eyeglasses, cool gray-blue eyes. Neatly buttoned white shirt and dusty slate-blue cardigan, fully clothed, no cleavage.\nScene: nighttime antique book restoration room, autumn rain streaking the wooden lattice window behind them. A cool-white desk lamp illuminates the deep red-lacquer restoration table, a few antique blue books and paper tools. Close intimate two-shot across the table: Bao leans close as he hands her a small cream calligraphy note with red ink brush strokes. Their faces are only inches apart in a tender moment of held breath, her cool eyes widening slightly behind silver glasses, his smile warm and gently confident. Show his hand holding one edge of the note and her hand receiving the other, natural correct fingers.\nStyle: unified high-aesthetic Yuzusoft Senren*Banka (千恋＊万花) 2D anime Event CG: refined colored linework, luminous anime eyes, polished layered cel shading plus delicate gradients, finely painted atmospheric backgrounds, gorgeous cool lamplight with subtle warm skin bounce, elegant cinematic composition.\nStrictly SFW adult romance, no kissing required, no sexual action. No UI, no subtitles, no large readable lettering, no logos, no border, no watermark. Full background to every edge; no transparent areas.\nInput image: Bao Yicheng sprite, exact identity/outfit/linework continuity reference. Create a new scene with this same man and the described adult heroine; do not retain transparency from the sprite.",
+      "references": [
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png"
+      ],
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-3cd1be6c-b6d2-421f-85c8-08c50bd71ac2.png",
+      "transparent_background": false,
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "cgs/cg_blackout_ladder.png",
+      "prompt": "Use case: illustration-story.\nAsset: ONE full-bleed exact 16:9 widescreen romantic Japanese visual novel Event CG for cgs/cg_blackout_ladder.png, preferably 2048×1152, fully painted opaque background.\nContinuity reference: keep Bao Yicheng and Xu Mingchi identical to the preceding restoration-room CG and Bao sprite. Bao is a 20-year-old adult male with choppy straight black bangs, bright dark eyes, black hoodie with orange accents over white shirt collar. Xu Mingchi is a 22-year-old adult university senior: cool slim flat-chested build, long black hair and sandalwood hairpin, thin polygonal silver glasses, white buttoned shirt and modest below-knee slate-blue skirt, fully clothed.\nScene: a sudden thunderstorm blackout inside a narrow antique wooden library loft, tall dark timber shelves and blue antique books, high rain-streaked windows. A pale blue lightning flash provides dramatic cool illumination.\nXu Mingchi stands on the SECOND step of an old wooden ladder holding a small stack of antique blue cloth book cases against her torso. Her whole posture is safe and balanced. She looks DOWN toward Bao's face with startled widened eyes and a modest blush. Bao stands close BELOW on the floor, looking UP to check on her, both hands gripping the two separate wooden ladder side rails firmly, his hands one inch above the level of her ankles. His hands touch only wood. The correct spatial action must be clear: hands steady ladder, her feet firmly on the second rung, faces separated vertically. Modest mid-distance side three-quarter cinematic composition includes their expressions, her shoes and ankles, both rail grips and the ladder rung. No under-skirt camera angle.\nUnified high-aesthetic Yuzusoft Senren*Banka (千恋＊万花) 2D anime Event CG, delicate crisp colored linework, refined multi-step cel shading, soft luminous gradient light, consistent appealing character designs, richly painted antique wooden interior, romantic tension through eye contact and storm light.\nStrictly SFW adult romance. No sexualization, no underwear, no cleavage, no text/UI/subtitles, no border or watermark. Full background to all edges, no transparency.\nInput images: first is Bao's identity model; second is the restoration-room CG with both character designs. Reuse faces, hairstyles, polygonal glasses and clothing language exactly while creating this new ladder composition. Output exact 16:9 widescreen image.",
+      "references": [
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png",
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-3cd1be6c-b6d2-421f-85c8-08c50bd71ac2.png"
+      ],
+      "correction_prompt": "Edit this existing blackout library CG. Correct ONLY the man's position and hand/arm placement so that Bao steadies BOTH DIFFERENT ladder side rails: one of his hands must clearly grip the rail on the LEFT side of her feet, and his other hand must clearly grip the rail on the RIGHT side of her feet. His two hands are at approximately the SAME height, just an inch above her ankles, safely touching only the wooden side rails. Both hands MUST NOT be stacked on one rail. Shift his standing body a little left, directly below the ladder, as needed for natural shoulder and arm reach. Both his forearms must have anatomically plausible connections back to his own shoulders, exactly two arms and two hands.\nKeep everything else: Xu Mingchi stands firmly two steps up the wooden ladder holding blue antique book cases, her modest slate-blue below-knee skirt and white shirt/cardigan, long black hair with sandalwood hairpin, thin polygonal silver glasses, startled blush looking down at Bao. Keep Bao's black hoodie with orange accents, white shirt collar, choppy black bangs and caring upward gaze. Keep the rainy lightning windows, dark wooden shelves, beautiful cool-blue storm illumination and polished Yuzusoft Senren*Banka anime rendering. Same two adult characters and same SFW mood.\nFull-bleed 16:9 horizontal composition, entirely opaque, no text, no UI, no borders. Preserve the scene and character identities; the specific required change is ONE HAND ON EACH SIDE RAIL.",
+      "correction_reference": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-6034130a-d391-4ad0-ae8d-9b4b48ec84a9.png",
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-230f3dc3-c752-419f-aa04-b7d6761c8cec.png",
+      "transparent_background": false,
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "cgs/cg_ferry_hands.png",
+      "prompt": "Use case: illustration-story.\nAsset: ONE full-bleed exact 16:9 widescreen romantic Japanese visual novel Event CG for cgs/cg_ferry_hands.png, preferably 2048×1152, fully painted opaque background.\nContinuity: same Bao Yicheng and Xu Mingchi character designs as the restoration-room CG. Bao: 20-year-old adult male, choppy straight black bangs, bright dark eyes, handsome warm expression, black pullover hoodie with bright orange drawstring accents and white shirt collar. Xu Mingchi: 22-year-old adult senior student, cool slender flat-chested adult build, long black hair with sandalwood hairpin, thin polygonal silver glasses, buttoned white shirt and dusty slate-blue coat. Her hair flutters naturally in the river wind.\nScene: open deck of a river ferry in misty autumn rain, wet deck and dark rail, silver river and distant hazy autumn shores, soft overcast cinematic daylight. Bao stands on her windward side with his shoulder/body shielding her from the gusts. Tender close waist-up two-shot, with their joined hands prominently visible near the lower center and their faces clearly readable. He gently but firmly wraps BOTH of his warm hands around BOTH of her cold pale hands in a single anatomically coherent clasp. Four hands total, natural fingers, correct wrists and arms. She gazes DOWN at their joined hands, slight blush at her ear tips; thin polygonal silver lenses lightly misted by river fog but her eyes remain visible. His expression is quietly caring.\nUnified high-aesthetic Yuzusoft Senren*Banka (千恋＊万花) Japanese 2D anime Event CG: clean delicate colored linework, polished layered cel shading and luminous soft gradients, beautiful eye rendering, cool slate-blue river atmosphere, warm skin as subtle emotional focus, finely painted atmospheric background.\nStrictly SFW, fully clothed adult romance. No UI, no text, no captions, no logo, no border or watermark. Full background reaches all edges, no transparency.\nInput images: first is Bao's exact identity sprite; second is the established Bao and Xu Mingchi pair. Reuse the same faces, hairstyles, eyeglasses, hairpin and rendering style, creating this new scene on the misty open ferry deck. Each person has exactly two arms and two hands.",
+      "references": [
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-859af904-97ea-4adf-8d7d-5fa92845a702.png",
+        "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-3cd1be6c-b6d2-421f-85c8-08c50bd71ac2.png"
+      ],
+      "source": "C:/Users/admin/.codex/generated_images/01a25585-e464-7182-9bf0-d8445521b7d8/exec-e221353a-44ab-485e-9e59-e4bf7de05ce1.png",
+      "transparent_background": false,
+      "dimensions": [
+        1672,
+        941
+      ]
+    }
+  ]
+}
+
