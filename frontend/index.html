@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《澄怀阁夜雨》— 文州大学纪事</title>
+  <link rel="stylesheet" href="css/senren_theme.css" />
+</head>
+<body>
+  <div id="app-root">
+    <!-- =====================================================================
+         TITLE SCREEN (#title-screen)
+         ===================================================================== -->
+    <section id="title-screen" class="screen">
+      <div class="title-backdrop"></div>
+      <div class="title-vignette"></div>
+      <canvas id="title-canvas"></canvas>
+
+      <div class="title-layout">
+        <div class="title-brand">
+          <div class="title-crest-row">
+            <div class="vermilion-seal" aria-label="澄怀印章">澄怀</div>
+            <div class="title-kicker">WENZHOU UNIVERSITY CHRONICLES</div>
+          </div>
+
+          <div class="title-logo-wrap">
+            <h1 class="title-logo" id="meta-title">《澄怀阁夜雨》</h1>
+            <div class="title-logo-deco">
+              <span class="line"></span>
+              <span style="color: var(--gold); font-size: 13px;">❖</span>
+            </div>
+          </div>
+
+          <p class="title-subtitle" id="meta-subtitle">文州大学纪事 · 徐茗池 × 鲍亦程</p>
+          <p class="title-epigraph">
+            秋夜桂落澄怀阁，一卷旧画牵动两代风波。<br />
+            执笔求真或拭去镜上微雾，皆在今宵一念之间。
+          </p>
+        </div>
+
+        <nav class="title-menu" aria-label="主菜单">
+          <button class="title-btn" id="btn-start">
+            <span class="btn-cn">开始新篇</span>
+            <span class="btn-en">START</span>
+          </button>
+          <button class="title-btn" id="btn-continue" disabled>
+            <span class="btn-cn">继续阅读</span>
+            <span class="btn-en">CONTINUE</span>
+          </button>
+          <button class="title-btn" id="btn-title-load">
+            <span class="btn-cn">读取存档</span>
+            <span class="btn-en">LOAD</span>
+          </button>
+          <button class="title-btn" id="btn-title-flow">
+            <span class="btn-cn">剧情流程图</span>
+            <span class="btn-en">FLOWCHART</span>
+          </button>
+          <button class="title-btn" id="btn-title-gallery">
+            <span class="btn-cn">CG与人物鉴赏</span>
+            <span class="btn-en">GALLERY</span>
+          </button>
+          <button class="title-btn" id="btn-title-config">
+            <span class="btn-cn">环境设置</span>
+            <span class="btn-en">CONFIG</span>
+          </button>
+        </nav>
+      </div>
+
+      <footer class="title-footer">
+        <div class="credits-badge" id="credits-badge">
+          <span class="dot"></span>
+          <span>Backend: Gemini 4 Carbon (High) &nbsp;|&nbsp; Frontend: Gemini 4 Neon</span>
+        </div>
+        <div class="mode-pill" id="connection-mode-pill">正在连接引擎...</div>
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         GAME STAGE (#game-stage)
+         ===================================================================== -->
+    <main id="game-stage" class="screen is-hidden">
+      <!-- Background Crossfade Layer -->
+      <div id="bg-layer" class="stage-layer">
+        <img id="bg-img-a" class="bg-img active" alt="场景背景" />
+        <img id="bg-img-b" class="bg-img" alt="场景背景" />
+      </div>
+
+      <!-- Character Sprite Stage (First-Person Heroine Framing) -->
+      <div id="sprite-stage" class="stage-layer">
+        <div class="sprite-slot pos-left hidden" id="slot-left">
+          <img class="sprite-img" alt="左侧人物立绘" />
+        </div>
+        <div class="sprite-slot pos-center hidden" id="slot-center">
+          <img class="sprite-img" alt="中央人物立绘" />
+        </div>
+        <div class="sprite-slot pos-right hidden" id="slot-right">
+          <img class="sprite-img" alt="右侧人物立绘" />
+        </div>
+      </div>
+
+      <!-- Fullscreen Event CG Layer -->
+      <div id="cg-layer" class="stage-layer">
+        <img id="cg-image" alt="剧情事件CG" />
+      </div>
+
+      <!-- Weather / Osmanthus / UV / Fireworks Canvas -->
+      <canvas id="effects-canvas" class="stage-layer"></canvas>
+
+      <!-- Whisper Rosy-Amber Breathing Vignette -->
+      <div id="whisper-vignette" class="stage-layer"></div>
+
+      <!-- Heartbeat Rosy Pulse Vignette -->
+      <div id="heartbeat-vignette" class="stage-layer"></div>
+
+      <!-- Top HUD Bar (Minimalist Chapter Ribbon + Evidence Seal Pips Only) -->
+      <header id="hud-top">
+        <div class="hud-pill chapter-badge" id="hud-chapter">
+          <span class="seal-mini">章回</span>
+          <span id="hud-chapter-title">序幕 · 雨夜初逢</span>
+        </div>
+
+        <div class="hud-pill hud-meters">
+          <div class="meter-box" title="线索收集进度">
+            <span class="meter-label">线索 ◆</span>
+            <div class="evidence-pips" id="hud-evidence-pips"></div>
+            <span id="hud-evidence-num">0/5</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Floating Toast Banner -->
+      <div id="toast-banner" role="status" aria-live="polite"></div>
+
+      <!-- Interactive Choice Overlay (Blind Choices · Washi & Gold Ribbons) -->
+      <div id="choice-overlay" class="hidden"></div>
+
+      <!-- Senren-Inspired Dialogue Box + First-Person Protagonist Bust Portrait -->
+      <section id="dialogue-container" aria-label="对白框">
+        <div id="protag-avatar" class="protag-avatar" aria-hidden="true">
+          <img id="protag-avatar-img" src="assets/characters/baoyicheng.png" alt="鲍亦程" />
+          <span class="protag-avatar-frame"></span>
+        </div>
+
+        <div class="dialogue-box" id="dialogue-box">
+          <span class="corner-ornament tl"></span>
+          <span class="corner-ornament tr"></span>
+          <span class="corner-ornament bl"></span>
+          <span class="corner-ornament br"></span>
+
+          <div id="speaker-badge">旁白</div>
+          <p id="dialogue-text"></p>
+
+          <div class="quick-dock" id="quick-dock">
+            <button class="dock-btn" data-action="qsave" title="快速存档">Q.SAVE</button>
+            <button class="dock-btn" data-action="qload" title="快速读档">Q.LOAD</button>
+            <button class="dock-btn" data-action="save" title="保存进度">SAVE</button>
+            <button class="dock-btn" data-action="load" title="读取进度">LOAD</button>
+            <button class="dock-btn" data-action="auto" id="dock-auto" title="自动阅读">AUTO</button>
+            <button class="dock-btn" data-action="skip" id="dock-skip" title="快进已读">SKIP</button>
+            <button class="dock-btn" data-action="log" title="对话履历 (上滚轮)">LOG</button>
+            <button class="dock-btn" data-action="flow" title="剧情流程图">FLOW</button>
+            <button class="dock-btn" data-action="gallery" title="CG与人物鉴赏">GALLERY</button>
+            <button class="dock-btn is-on" data-action="bgm" id="dock-bgm" title="音乐开关">BGM</button>
+            <button class="dock-btn" data-action="hide" title="隐藏界面 (右键)">HIDE</button>
+            <button class="dock-btn" data-action="title" title="返回标题画面">TITLE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ending Curtain Overlay -->
+      <section id="ending-overlay" class="hidden">
+        <div class="ending-card">
+          <div class="ending-kicker">FINALE · 澄怀阁夜雨</div>
+          <h2 class="ending-title" id="ending-title">桂落鉴湖</h2>
+          <p class="ending-summary" id="ending-summary"></p>
+          <div class="ending-stats">
+            <span class="ending-stat-pill" id="ending-stat-affection">羁绊印记 · 雨夜同心</span>
+            <span class="ending-stat-pill" id="ending-stat-evidence">线索 ◆ 0/5</span>
+          </div>
+          <div class="ending-actions">
+            <button class="btn-oriental" id="btn-ending-flow">进入流程图</button>
+            <button class="btn-oriental secondary" id="btn-ending-gallery">打开CG鉴赏</button>
+            <button class="btn-oriental secondary" id="btn-ending-title">返回标题</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         MODAL: FLOWCHART (#modal-flowchart)
+         ===================================================================== -->
+    <div id="modal-flowchart" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title">剧情流程图 · FLOWCHART</h3>
+          <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="flowchart-container" class="flowchart-tree"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: SAVE / LOAD (#modal-saves)
+         ===================================================================== -->
+    <div id="modal-saves" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title" id="saves-modal-title">存档管理 · SAVE / LOAD</h3>
+          <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="saves-mode-bar">
+            <button class="btn-oriental" id="saves-tab-save">保存进度 (SAVE)</button>
+            <button class="btn-oriental secondary" id="saves-tab-load">读取存档 (LOAD)</button>
+          </div>
+          <div id="saves-grid" class="saves-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: GALLERY, CHARACTER VIEWER & ENDINGS (#modal-gallery)
+         ===================================================================== -->
+    <div id="modal-gallery" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title">丹青鉴赏阁 · GALLERY</h3>
+          <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="gallery-tabs">
+            <button class="btn-oriental" id="gallery-tab-cgs">特殊 CG 鉴赏 (8张)</button>
+            <button class="btn-oriental secondary" id="gallery-tab-chars">人物立绘与差分</button>
+            <button class="btn-oriental secondary" id="gallery-tab-endings">多结局一览 (6结局)</button>
+          </div>
+
+          <div id="gallery-cgs-panel" class="cg-grid"></div>
+
+          <div id="gallery-chars-panel" class="char-viewer-layout hidden">
+            <div id="char-list" class="char-list"></div>
+            <div class="char-stage">
+              <div class="char-sprite-box zoom-normal" id="char-sprite-box">
+                <img id="char-viewer-img" alt="人物立绘预览" />
+              </div>
+              <div class="char-info-box">
+                <div>
+                  <h4 class="char-name-heading" id="char-viewer-name">徐茗池</h4>
+                  <div class="char-role-line" id="char-viewer-role"></div>
+                  <p id="char-viewer-tagline" style="color: var(--washi-warm); font-size: 14px; line-height: 1.7;"></p>
+                  <blockquote class="char-poem" id="char-viewer-poem"></blockquote>
+                </div>
+                <div class="char-controls" id="char-viewer-controls"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="gallery-endings-panel" class="endings-gallery-wrap hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CG Fullscreen Lightbox -->
+    <div id="cg-lightbox" class="hidden">
+      <img id="cg-lightbox-img" alt="CG全屏鉴赏" />
+      <div id="cg-lightbox-caption"></div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: BACKLOG (#modal-log)
+         ===================================================================== -->
+    <div id="modal-log" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title">对话履历 · BACKLOG</h3>
+          <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="log-list" class="log-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: CONFIG (#modal-config)
+         ===================================================================== -->
+    <div id="modal-config" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title">环境设置 · CONFIG</h3>
+          <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="config-grid">
+            <div class="config-row">
+              <label for="cfg-text-speed">文字显现速度 (<span id="cfg-text-speed-val">26</span> ms/字)</label>
+              <input type="range" id="cfg-text-speed" min="8" max="60" value="26" />
+            </div>
+            <div class="config-row">
+              <label for="cfg-auto-delay">自动阅读停顿 (<span id="cfg-auto-delay-val">2.0</span> 秒)</label>
+              <input type="range" id="cfg-auto-delay" min="800" max="4500" step="200" value="2000" />
+            </div>
+            <div class="config-row">
+              <label for="cfg-bgm-volume">琴音音量 (<span id="cfg-bgm-volume-val">50</span>%)</label>
+              <input type="range" id="cfg-bgm-volume" min="0" max="100" value="50" />
+            </div>
+            <div class="config-row">
+              <label for="cfg-sfx-toggle">界面音效与心跳声效</label>
+              <button class="btn-oriental" id="cfg-sfx-toggle">已开启</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional offline mirror loaded gracefully -->
+  <script src="js/offline_data.js"></script>
+  <script src="js/audio_synth.js"></script>
+  <script src="js/effects_canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
